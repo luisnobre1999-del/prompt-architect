@@ -19,8 +19,12 @@ SECRET_PATTERNS = [
 
 HIGH_IMPACT_KEYWORDS = (
     "refatore", "refactor", "migre", "migrate", "reescreva", "rewrite",
-    "arquitetura", "architecture", "autenticação", "auth", "banco de dados",
-    "database", "deploy", "produção", "production"
+    "arquitetura", "architecture", "autenticação", "auth", "authentication",
+    "authorization", "banco de dados", "database", "deploy", "produção", "production"
+)
+# Palavra inteira: "auth" não casa com "author", nem "produção" com "reprodução".
+HIGH_IMPACT_RE = re.compile(
+    r"(?<!\w)(?:" + "|".join(re.escape(k) for k in HIGH_IMPACT_KEYWORDS) + r")(?!\w)"
 )
 
 
@@ -45,7 +49,7 @@ def main() -> None:
 
     words = prompt.split()
     word_count = len(words)
-    has_structure = bool(re.search(r"(<[a-zA-Z_]+>|```|^#|\n\s*[-*1-9]\.)", prompt, re.M))
+    has_structure = bool(re.search(r"(<[a-zA-Z_]+>|```|^#|^\s*(?:[-*]|\d+[.)])\s)", prompt, re.M))
     has_file_ref = "@" in prompt or bool(
         re.search(r"\b[\w\-/]+\.(py|ts|tsx|js|go|rs|sql|md|json)\b", prompt)
     )
@@ -61,7 +65,7 @@ def main() -> None:
             "3 perguntas objetivas antes de editar arquivos, ou sugira o comando `/prompt-architect`."
         )
     # 3. Detecção de pedido muito curto para mudança de alto impacto sem arquivo especificado
-    elif word_count <= 18 and not has_file_ref and any(k in lower_prompt for k in HIGH_IMPACT_KEYWORDS):
+    elif word_count <= 18 and not has_file_ref and HIGH_IMPACT_RE.search(lower_prompt):
         advisory = (
             "[Dica de Engenharia de Contexto] O pedido sugere mudança ampla sem arquivos nem "
             "critérios de aceite explícitos. Investigue os arquivos relevantes primeiro e confirme "
