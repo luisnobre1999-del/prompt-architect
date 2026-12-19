@@ -5,19 +5,21 @@
 ![Claude Code](https://img.shields.io/badge/testada%20no-Claude%20Code-orange)
 ![Orca](https://img.shields.io/badge/testada%20no-Orca-blue)
 
+**Você fala igual doido. O agente entende igual gente.**
+
 Skill (padrão aberto `SKILL.md`) que transforma ideias brutas, ditados de voz e rascunhos em prompts e especificações de tarefa **enxutos e verificáveis** para agentes de código. O objetivo é gastar menos tokens, acertar de primeira e evitar risco de segurança. Também monta prompts de coordenador e Task Specs de worker para o [Orca](https://github.com/stablyai/orca) e audita arquivos de instruções (`CLAUDE.md`, `AGENTS.md`, skills, system prompts).
 
-*In English: a skill that turns rough ideas, voice dictation and drafts into lean, verifiable prompts and task specs for coding agents (Claude Code first, with Orca support). Documentation is in Brazilian Portuguese.*
+*In English: a skill that turns rough ideas, voice dictation and drafts into lean, verifiable prompts and task specs for coding agents (Claude Code first, with Orca support). Documentation is in Brazilian Portuguese. Yes, the jokes too.*
 
-## Antes e depois
+## Antes e depois (ou: você às 23h47 vs. o prompt de gente grande)
 
-Você escreve, do jeito que vier:
+Você, de madrugada, escrevendo do jeito que vier:
 
 ```
 /prompt-architect #direto renomeia a função getUser pra fetchUser no src/api.ts e roda os testes
 ```
 
-Você recebe um prompt pronto, com escopo, limite e critério de pronto:
+A skill devolve algo que o agente consegue executar sem pedir demissão, com escopo, limite e critério de pronto:
 
 ```
 Renomeie a função `getUser` para `fetchUser`, definida em src/api.ts. Atualize também todas as
@@ -34,9 +36,9 @@ testes passarem. Reporte em poucas linhas os arquivos alterados e o resultado do
 algum teste já falhava antes da mudança, diga qual e não o corrija.
 ```
 
-Abaixo do prompt, a skill indica o agente, o modelo e o esforço recomendados. Você responde `executa` na mesma conversa e o agente roda.
+Abaixo do prompt, a skill indica o agente, o modelo e o esforço recomendados. Você responde `executa` na mesma conversa e o agente roda. É isso: a bagunça fica com a skill, o resultado fica com você.
 
-## Os quatro modos
+## Os quatro modos (um para cada tipo de bagunça)
 
 | Modo | Quando | O que entrega |
 |---|---|---|
@@ -45,11 +47,11 @@ Abaixo do prompt, a skill indica o agente, o modelo e o esforço recomendados. V
 | Task Spec de worker | Uma frente de um trabalho dividido | Especificação autocontida de 6 campos |
 | Auditoria de contexto | Você entrega um `CLAUDE.md`, `AGENTS.md` ou system prompt | Versão enxuta, com o que manter, cortar, mover para hook ou para arquivo sob demanda |
 
-Se faltar algo que muda o resultado, a skill pergunta antes (de 1 a 4 perguntas com opções). Escreva `#direto` no pedido para pular as perguntas; as premissas aparecem declaradas na resposta.
+Se faltar algo que muda o resultado, a skill pergunta antes (de 1 a 4 perguntas com opções), em vez de chutar e torcer. Escreva `#direto` no pedido para pular as perguntas; as premissas aparecem declaradas na resposta.
 
-## Instalação
+## Instalação (menos de dois minutos, sem sofrimento)
 
-Mais simples: abra o Claude Code e peça
+Mais simples: abra o Claude Code e peça (sim, o Claude instala a skill que ensina o Claude)
 
 > Instale a skill deste repositório seguindo o README: https://github.com/luisnobre1999-del/prompt-architect
 
@@ -68,7 +70,7 @@ Depois, no Claude Code: `/reload-skills` e `/skills`.
 
 ### Hook (opcional)
 
-`hooks/prompt-lint.py` roda a cada mensagem, sem LLM: bloqueia chaves de API coladas por engano e dá dicas leves em pedidos vagos. Acrescente em `~/.claude/settings.json`, dentro de `hooks.UserPromptSubmit`, sem remover entradas existentes:
+`hooks/prompt-lint.py` é o segurança da porta: roda a cada mensagem, sem LLM, bloqueia chaves de API coladas por engano e dá dicas leves em pedidos vagos. Acrescente em `~/.claude/settings.json`, dentro de `hooks.UserPromptSubmit`, sem remover entradas existentes:
 
 ```json
 {
@@ -90,7 +92,7 @@ Aponte para a mesma pasta em vez de copiar (symlink ou junction):
 
 Fora do Claude Code, os campos `context`, `model`, `when_to_use`, `argument-hint`, `background` e `disallowed-tools` do cabeçalho podem ser ignorados: a skill roda na conversa principal, sem isolamento e sem bloqueio de escrita. Para enviar pela API de Skills ou pelo claude.ai, remova esses campos do cabeçalho.
 
-## Uso
+## Uso (digite, aperte Enter, relaxe)
 
 ```
 /prompt-architect <ideia bruta, rascunho ou ditado>
@@ -100,7 +102,7 @@ Fora do Claude Code, os campos `context`, `model`, `when_to_use`, `argument-hint
 
 A skill roda isolada e só enxerga o texto passado no comando: escreva o pedido na mesma mensagem. Comandos curtos e diretos ("rode os testes") não precisam dela.
 
-## Estrutura
+## O que tem dentro da caixa
 
 ```
 skills/prompt-architect/
@@ -121,7 +123,9 @@ evals/                          12 casos de teste e o executor
 scripts/validar.py              validação estática usada pela CI
 ```
 
-## Limitações
+## Limitações (a parte em que a gente é sincero)
+
+Propaganda boa mostra o que funciona; README bom também mostra o que não:
 
 - **Testada no Claude Code e no Orca.** Em outros agentes o uso é experimental, e os caminhos de instalação acima não foram reverificados.
 - **Os testes medem a forma do prompt gerado** (critério de pronto, Orca só quando cabe, tamanho), não se o agente que recebe o prompt acerta a tarefa.
@@ -129,10 +133,14 @@ scripts/validar.py              validação estática usada pela CI
 - **O contrato do Orca muda por versão.** Os prompts de coordenador mandam carregar o guia da versão instalada, que prevalece sobre a referência.
 - **Os hooks de exemplo** foram executados com entradas simuladas, não dentro de uma sessão real. Hook é guarda-corpo, não isolamento.
 
-## Contribuir
+## Contribuir (PRs são bem-vindos, café também)
 
 Veja [CONTRIBUTING.md](CONTRIBUTING.md). Para reportar problema de segurança, veja [SECURITY.md](SECURITY.md). Histórico de versões em [CHANGELOG.md](CHANGELOG.md).
 
 ## Licença
 
-[MIT](LICENSE)
+[MIT](LICENSE): use, mexa, quebre, conserte. Só mantenha o aviso de licença.
+
+---
+
+Se a skill te poupou uma tarde, dá uma estrela no repositório. Se ela te custou uma tarde, abre uma issue.
