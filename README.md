@@ -1,5 +1,7 @@
 # prompt-architect
 
+**Português** · [English](README.en.md)
+
 [![Validar](https://github.com/luisnobre1999-del/prompt-architect/actions/workflows/validar.yml/badge.svg)](https://github.com/luisnobre1999-del/prompt-architect/actions/workflows/validar.yml)
 [![Licença: MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green.svg)](LICENSE)
 ![Claude Code](https://img.shields.io/badge/testada%20no-Claude%20Code-orange)
@@ -40,6 +42,10 @@ algum teste já falhava antes da mudança, diga qual e não o corrija.
 
 Abaixo do prompt, a skill indica o agente, o modelo e o esforço recomendados. Você responde `executa` na mesma conversa e o agente roda. É isso: a bagunça fica com a skill, o resultado fica com você.
 
+![Animação: o pedido bagunçado é digitado, a skill responde com o prompt pronto e a calibração](docs/demo.gif)
+
+*Animação montada a partir de uma resposta real da skill; não é gravação de tela.*
+
 ## Os quatro modos (um para cada tipo de bagunça)
 
 | Modo | Quando | O que entrega |
@@ -56,6 +62,12 @@ Se faltar algo que muda o resultado, a skill pergunta antes (de 1 a 4 perguntas 
 Mais simples: abra o Claude Code e peça (sim, o Claude instala a skill que ensina o Claude)
 
 > Instale a skill deste repositório seguindo o README: https://github.com/luisnobre1999-del/prompt-architect
+
+Ou com a CLI aberta `skills` (ela acha a skill neste repositório e instala no projeto; o Claude Code recebe um link simbólico):
+
+```bash
+npx skills add luisnobre1999-del/prompt-architect
+```
 
 Ou manualmente, em um terminal tipo bash (Mac, Linux, Git Bash no Windows):
 
