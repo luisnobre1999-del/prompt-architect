@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidade
+    url: https://github.com/luisnobre1999-del/prompt-architect/security/advisories/new
+    about: Falha de segurança deve ser relatada em privado, não em issue pública.
