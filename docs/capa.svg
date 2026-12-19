@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
+  <title id="t">prompt-architect: você fala igual doido, o agente entende igual gente</title>
+  <desc id="d">Quadrinho de dois painéis. Sem a skill, um robô de olhos em espiral reescreve 47 arquivos com o projeto pegando fogo. Com a skill, o robô de óculos escuros muda uma linha, os testes passam e ele vai tomar um café.</desc>
+  <defs>
+    <g id="base" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+      <line x1="0" y1="0" x2="0" y2="-32" fill="none"/>
+      <rect x="-50" y="110" width="100" height="70" rx="14" fill="#94a3b8"/>
+      <rect x="-70" y="0" width="140" height="110" rx="24" fill="#cbd5e1"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="640" fill="#fef3c7"/>
+
+  <text x="40" y="90" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="66" font-weight="700" fill="#111">prompt-architect</text>
+  <text x="40" y="143" font-family="Segoe UI, Arial, sans-serif" font-size="33" font-weight="700" fill="#92400e">Você fala igual doido. O agente entende igual gente.</text>
+
+  <!-- PAINEL 1: sem a skill -->
+  <rect x="40" y="170" width="580" height="428" rx="26" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="62" y="188" width="196" height="42" rx="21" fill="#ef4444" stroke="#111" stroke-width="4"/>
+  <text x="160" y="217" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="#fff">SEM A SKILL</text>
+
+  <rect x="296" y="196" width="296" height="70" rx="22" fill="#e0f2fe" stroke="#111" stroke-width="4"/>
+  <text x="444" y="241" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-style="italic" fill="#111">arruma aí, tipo, sei lá</text>
+
+  <g transform="translate(200 300)">
+    <g stroke="#111" stroke-width="4" stroke-linejoin="round">
+      <path d="M-92,282 C-104,232 -62,222 -72,180 C-42,200 -32,230 -37,252 C-22,222 -12,202 -17,170 C22,200 32,232 22,262 C42,242 47,222 42,202 C72,232 92,252 92,282 Z" fill="#f97316"/>
+      <path d="M-52,282 C-57,257 -32,252 -37,232 C-17,247 -7,262 -12,282 Z" fill="#fde047"/>
+      <path d="M22,282 C17,262 37,257 32,242 C52,257 57,272 52,282 Z" fill="#fde047"/>
+    </g>
+    <use href="#base"/>
+    <circle cx="0" cy="-40" r="11" fill="#ef4444" stroke="#111" stroke-width="4"/>
+    <g fill="#fff" stroke="#111" stroke-width="4">
+      <circle cx="-30" cy="46" r="24"/><circle cx="30" cy="46" r="24"/>
+    </g>
+    <g fill="none" stroke="#111" stroke-width="4" stroke-linecap="round">
+      <path d="M-30,46 m-3,0 a3,3 0 1 1 6,0 a8,8 0 1 1 -14,0 a14,14 0 1 1 26,0"/>
+      <path d="M30,46 m-3,0 a3,3 0 1 1 6,0 a8,8 0 1 1 -14,0 a14,14 0 1 1 26,0"/>
+      <path d="M-36,88 l12,-12 l12,12 l12,-12 l12,12 l12,-12" stroke-width="5"/>
+      <path d="M-50,132 L-92,84 M50,132 L92,84" stroke-width="12" stroke="#111"/>
+      <path d="M-50,132 L-92,84 M50,132 L92,84" stroke-width="6" stroke="#cbd5e1"/>
+    </g>
+    <g fill="#38bdf8" stroke="#111" stroke-width="3">
+      <path d="M-98,8 q10,16 0,26 q-10,-10 0,-26 z"/>
+      <path d="M100,22 q10,16 0,26 q-10,-10 0,-26 z"/>
+    </g>
+  </g>
+
+  <path d="M334,380 L292,392 L334,410 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="332" y="330" width="266" height="136" rx="24" fill="#fff" stroke="#111" stroke-width="4"/>
+  <rect x="330" y="384" width="6" height="22" fill="#fff"/>
+  <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" fill="#111">
+    <text x="465" y="378" font-size="27" font-weight="800">reescrevi o</text>
+    <text x="465" y="412" font-size="27" font-weight="800">projeto inteiro!!</text>
+    <text x="465" y="446" font-size="23" font-style="italic" fill="#b91c1c">(47 arquivos alterados)</text>
+  </g>
+
+  <!-- PAINEL 2: com a skill -->
+  <rect x="660" y="170" width="580" height="428" rx="26" fill="#fff" stroke="#111" stroke-width="5"/>
+  <rect x="682" y="188" width="196" height="42" rx="21" fill="#22c55e" stroke="#111" stroke-width="4"/>
+  <text x="780" y="217" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="23" font-weight="800" fill="#fff">COM A SKILL</text>
+
+  <rect x="916" y="196" width="296" height="70" rx="22" fill="#e0f2fe" stroke="#111" stroke-width="4"/>
+  <text x="1064" y="241" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="26" font-style="italic" fill="#111">arruma aí, tipo, sei lá</text>
+  <text x="1064" y="299" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#92400e">mesma frase. outro resultado.</text>
+
+  <g transform="translate(780 300)">
+    <use href="#base"/>
+    <circle cx="0" cy="-40" r="11" fill="#22c55e" stroke="#111" stroke-width="4"/>
+    <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-58,30 h116 v32 a14,14 0 0 1 -14,14 h-24 a14,14 0 0 1 -14,-14 v-8 h-12 v8 a14,14 0 0 1 -14,14 h-24 a14,14 0 0 1 -14,-14 z" fill="#111"/>
+      <path d="M-44,40 l16,0 M16,40 l16,0" stroke="#fff" stroke-width="4" fill="none"/>
+      <path d="M-38,92 q38,30 76,0" fill="none" stroke-width="5"/>
+      <path d="M-50,132 L-84,168 M50,132 L86,106" stroke-width="12" fill="none"/>
+      <path d="M-50,132 L-84,168 M50,132 L86,106" stroke-width="6" stroke="#cbd5e1" fill="none"/>
+    </g>
+  </g>
+
+  <!-- café -->
+  <g stroke="#111" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M700,520 h56 v28 a22,22 0 0 1 -22,22 h-12 a22,22 0 0 1 -22,-22 z" fill="#fff"/>
+    <path d="M756,528 h10 a10,10 0 0 1 0,20 h-10" fill="none"/>
+    <path d="M716,508 q-8,-10 0,-20 M736,508 q-8,-10 0,-20" fill="none" stroke="#94a3b8"/>
+  </g>
+
+  <path d="M934,388 L894,402 L934,418 Z" fill="#fff" stroke="#111" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="932" y="338" width="284" height="136" rx="24" fill="#fff" stroke="#111" stroke-width="4"/>
+  <rect x="930" y="392" width="6" height="22" fill="#fff"/>
+  <g text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" fill="#111">
+    <text x="1074" y="386" font-size="27" font-weight="800">mudei 1 linha.</text>
+    <text x="1074" y="420" font-size="27" font-weight="800">testes passam.</text>
+    <text x="1074" y="454" font-size="23" font-style="italic" fill="#15803d">vou tomar um café.</text>
+  </g>
+
+  <text x="640" y="628" text-anchor="middle" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="21" fill="#92400e">menos tokens  ·  acerta de primeira  ·  zero susto</text>
+</svg>
