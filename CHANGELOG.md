@@ -2,7 +2,7 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Este projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
-## [1.0.0] - pendente de data
+## [1.0.0] - 2026-12-19
 
 Primeira versão estável, reunindo as mudanças abaixo.
 
@@ -40,6 +40,6 @@ Primeira versão estável, reunindo as mudanças abaixo.
 ### Adicionado
 - Primeira versão da skill `prompt-architect`, com subagente, hook e quatro módulos de referência.
 
-[1.0.0]: https://github.com/luisnobre1999-del/prompt-architect/compare/f8013c0...main
+[1.0.0]: https://github.com/luisnobre1999-del/prompt-architect/compare/f8013c0...v1.0.0
 [0.2.0]: https://github.com/luisnobre1999-del/prompt-architect/compare/519fef6...f8013c0
 [0.1.0]: https://github.com/luisnobre1999-del/prompt-architect/commit/519fef6
