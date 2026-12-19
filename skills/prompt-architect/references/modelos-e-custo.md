@@ -1,59 +1,95 @@
-# Modelos, Preços e Economia de Tokens
+# Modelos, preços e economia de tokens
 
-> Fonte: estudo-engenharia-prompt-2026 (Seção 3.1 e Parte 4). Carregue este módulo somente quando a demanda exigir.
+> Preços conferidos nas páginas oficiais dos fornecedores em 19/12/2026, em dólares por milhão de tokens, tarifa padrão. Mudam com frequência e têm variações (contexto longo, lote, modo rápido, região): confirme na página do fornecedor antes de decidir.
 
-## 3.1 Calibração por Família de Modelos de Fronteira (Novembro de 2026)
+## Conteúdo
 
-Prompts cuidadosamente ajustados para gerações de 2024–2025 frequentemente pioram modelos de 2026 por excesso de scaffolding, instruções que induzem recusa ou parâmetros agora rejeitados com erro HTTP 400. A tabela abaixo consolida a matriz técnica e os preços oficiais de API vigentes em novembro de 2026.
+1. Tabela de preços
+2. Como escolher modelo e esforço
+3. A métrica certa: custo por tarefa resolvida
+4. Cache de prompt
+5. Higiene de sessão
+6. Compressão de prompts
+7. Cuidados por família de modelo
 
-| Família / Modelo (Nov 2026) | Preço API Base (In / Out por 1M tok) | Cache Read / Janela | Pensamento e Controle Principal | Regras Críticas de Prompting e Mudanças de 2026 |
-|---|---|---|---|---|
-| Claude Fable 5.2 (claude-fable-5-2) | US$ 8,00 / US$ 40,00 | US$ 0,20 (0,025×) / 1M | Adaptativo sempre ativo (disabled = erro 400). effort padrão: high. | Histórico estritamente append-only (alterar turnos anteriores quebra a assinatura do prefixo e causa erro 400). Use prompt de conclusão integral em low/medium. Omita "você é dono do código" se desejar diffs mínimos (+70–80% tokens de saída). |
-| Claude Opus 5.5 (claude-opus-5-5) | US$ 4,00 / US$ 20,00 | US$ 0,20 (0,05×) / 1M | Adaptativo sempre ativo (disabled = erro 400). effort padrão: medium. | Mais de 30% mais rápido em saída que Opus 5; em medium, iguala ou supera Opus 5 em high. Remova regras legadas de "verificação extra" e "pense com cuidado". Aceita sinais de tempo decorrido (elapsed Xs / Ys) para paralelizar subagentes. |
-| Claude Sonnet 5.5 (claude-sonnet-5-5) | US$ 2,00 / US$ 10,00 | US$ 0,10 (0,05×) / 1M | Adaptativo padrão; mínimo é between_tools (disabled = erro 400). effort padrão: high. | Rejeita temperature, top_p e top_k (erro 400). Rejeita assistant prefill (erro 400 desde 4.6). Em JSON com raciocínio em low/medium, adicione "Think the problem through before you answer". Jamais insira texto do usuário dentro de tool_result. |
-| Claude Haiku 5.5 | US$ 0,10 / US$ 0,50 (≤100K) · US$ 0,50 / US$ 2,50 (>100K) | US$ 0,01 (≤100K) · US$ 0,05 (>100K) | Adaptativo padrão; disabled aceito só em high ou abaixo. effort padrão: medium. | Sobretaxa de 5× acima de 100K tokens de entrada. Com thinking desativado + JSON + tools, pode pular chamadas de ferramenta. Exija verificação executável explícita em agentes de código. |
-| OpenAI GPT-6.2 Astra / Sol, GPT-6.1 Terra, GPT-6 Luna | Astra: US$ 8 / US$ 40 · Sol: US$ 2 / US$ 10 · Terra: US$ 1 / US$ 5 · Luna: US$ 0,10 / US$ 0,50 | Prefix caching / 1,05M | reasoning.effort (none/low a max); Responses API + configuration_update preserva cache. | Menos scaffolding no Astra: evite receitas passo a passo rígidas e pré-leituras obrigatórias em AGENTS.md. Defina critério de conclusão para evitar pausas precoces pedindo aprovação. Use limites de verbosidade e restrição de escopo (tokens-only colors). |
-| Google Gemini 4 Neon / Hydrogen / Carbon | Neon: US$ 3 / US$ 15 · Hydrogen: US$ 1,50 / US$ 7,50 | Context caching / 1M (1.048.576 tok) | thinking_level (low, medium, high, xhigh); Interactions API com thought signatures. | max_output_tokens engloba thinking + resposta (truncar no meio ainda cobra o thinking); baixe thinking_level em vez de restringir max_output_tokens. Inclua cláusula de data atual em buscas para modelos Flash. |
+## 1. Tabela de preços
 
-Um marco operacional importante de 2026: segundo relato baseado nas notas de lançamento da Anthropic, o antigo Console Workbench e os endpoints experimentais do Prompt Improver (/v1/experimental/improve_prompt, generate_prompt) foram descontinuados em 17 de agosto de 2026. Prompts salvos daquela geração costumam quebrar em modelos atuais porque dependiam de prefills na mensagem do assistente (agora erro 400 desde o Claude 4.6) e inseriam tags manuais de raciocínio no texto visível (que agora competem com o pensamento adaptativo e podem acionar recusas reasoning_extraction). Construir sua própria Skill atualizada para os modelos de 2026 substitui essa ferramenta legada com aderência total às regras atuais.
+| Modelo | Entrada | Saída | Leitura de cache |
+|---|---|---|---|
+| Claude Fable 5.2 | 8,00 | 40,00 | 0,20 |
+| Claude Opus 5.5 | 4,00 | 20,00 | 0,20 |
+| Claude Sonnet 5.5 | 2,00 | 10,00 | 0,10 |
+| Claude Haiku 5.5, prompt até 100 mil tokens | 0,10 | 0,50 | 0,01 |
+| Claude Haiku 5.5, prompt acima de 100 mil tokens | 0,50 | 2,50 | 0,05 |
+| OpenAI GPT-6.2 Astra | 8,00 | 40,00 | 0,40 |
+| OpenAI GPT-6.2 Sol | 2,00 | 10,00 | 0,10 |
+| Google Gemini 4 Carbon | 4,00 | 20,00 | consultar |
+| Google Gemini 4 Neon | 3,00 | 15,00 | consultar |
+| Google Gemini 4 Hydrogen | 1,50 | 7,50 | consultar |
 
-## Parte 4 — Economia de Tokens e Engenharia de Custo: Como Errar Menos e Gastar Menos
+Observações que mudam a conta:
 
-### 4.1 A Métrica Correta: Custo por Tarefa Resolvida vs. Custo por Token
+- **Saída custa 5 vezes a entrada** em todos os modelos da tabela, e o raciocínio é cobrado como saída.
+- **Claude:** lote assíncrono tem 50% de desconto; a janela de 1 milhão de tokens tem preço padrão, exceto no Haiku 5.5, que cobra mais acima de 100 mil tokens de prompt.
+- **OpenAI:** acima de 272 mil tokens de entrada vale uma tarifa de contexto longo, mais cara.
+- **Tokenizador:** os modelos Claude a partir do 4.7 produzem cerca de 30% mais tokens para o mesmo texto que os anteriores. Compare custo por tarefa, não por token.
 
-Um equívoco recorrente em otimização de LLMs é comprimir o prompt inicial de maneira agressiva supondo que menos tokens de entrada implicam automaticamente conta menor. Em produção, a métrica economicamente honesta é o Custo por Tarefa Resolvida (Cost per Resolved Query): a soma de todos os tokens de entrada, escrita e leitura de cache, raciocínio interno (thinking) e saída consumidos ao longo de todas as tentativas e turnos necessários até o resultado atingir o critério de qualidade.
+## 2. Como escolher modelo e esforço
 
-Três características da precificação de final de 2026 amplificam enormemente o custo de errar na primeira tentativa. Primeiro, tokens de saída e raciocínio custam 5× mais que tokens de entrada base — e de 100× a 200× mais que tokens lidos do cache: no Claude Sonnet 5.5, 1 milhão de tokens de entrada custam US$ 2,00 e a leitura de cache custa US$ 0,10 (95% de desconto), mas a saída e o thinking custam US$ 10,00 (US$ 20,00 no Opus 5.5; US$ 40,00 no Fable 5.2). Cada rodada de correção paga novamente a geração cara de saída e pensamento, além de arrastar o histórico inteiro adiante. Segundo, modelos a partir do Claude 4.7 e da linha 5/5.5 adotaram um novo tokenizador que produz cerca de 30% mais tokens para o mesmo texto, reforçando a importância de comparar custo por tarefa concluída e dimensionar max_tokens com folga. Terceiro, o cache padrão de 5 minutos expira a partir do início da requisição anterior95: quando um prompt vago entrega um erro que exige mais de 5 minutos de diagnóstico humano, o turno seguinte perde o cache e paga 1,25× para reescrever toda a conversa acumulada.
+- **Comece pelo menor modelo que acerta de primeira** no seu teste, com esforço médio. Suba um degrau só depois de uma falha medida.
+- **Tarefa mecânica e delimitada** (renomear, converter formato, classificar): modelo pequeno.
+- **Implementação com especificação clara:** modelo intermediário.
+- **Arquitetura, depuração difícil, plano de risco, síntese de várias frentes:** modelo de topo, e só para essa parte.
+- **Esforço antes de modelo:** para reduzir custo ou latência, baixe primeiro o nível de esforço. Pedir em texto para "pensar menos" não é controle confiável.
+- **Esforço máximo** só quando um teste mostrar ganho.
 
-### 4.2 Simulação da Matemática do Retrabalho em Sessões Agênticas
+## 3. A métrica certa: custo por tarefa resolvida
 
-Para ilustrar quantitativamente o impacto financeiro de estruturar bem o primeiro prompt, construímos uma simulação analítica utilizando os preços oficiais da API Anthropic de novembro de 2026 (prefixo base de 12.000 tokens reunindo system prompt, CLAUDE.md, definições de ferramentas e metadados de skills, com cache rolante de 5 minutos). Como se trata de uma modelagem de cenário e não de telemetria empírica de um único repositório, os parâmetros de cada cenário são explicitados abaixo4:
+Prompt curto não é sinônimo de conta menor. O que importa é a soma de entrada, cache, raciocínio e saída em todas as tentativas até o resultado passar no critério.
 
-Cenário 1 — Prompt Estruturado na 1ª Passada (2 turnos): Especificação de 900 tokens nomeando exatamente os 2 arquivos relevantes e o teste-alvo (leitura direcionada de 6.000 tokens → 4.500 tokens de thinking + código) seguida pelo Turno 2 de verificação de testes (1.500 tokens de log → 1.200 tokens de resumo). Total de saída/thinking: 5.700 tokens.
+- **Retrabalho é o maior custo.** Cada rodada de correção paga de novo saída e raciocínio, que são a parte cara, e arrasta o histórico inteiro. Em uma simulação com esses preços, um pedido vago que exige três correções custa cerca de 3 vezes o pedido bem especificado; com uma perda de cache no meio, cerca de 4 vezes.
+- **O desperdício cresce com o modelo.** O multiplicador é parecido em qualquer faixa, mas o valor absoluto acompanha o preço.
+- **Consequência para o prompt:** especificação completa no primeiro turno, ponteiros exatos para os arquivos e critério de pronto verificável.
 
-Cenário 2 — Prompt Vago de 40 Tokens com Retrabalho (5 turnos, cache quente): Pedido genérico dispara exploração ampla (18.000 tokens de leitura) e implementação desalinhada (5.500 tokens de saída), exigindo três turnos de correção e um turno final de validação. Total de saída/thinking: 19.200 tokens (3,37× maior).
+## 4. Cache de prompt
 
-Cenário 3 — Mesmo Retrabalho com 1 Expiração de Cache (>5 min entre turnos 2 e 3): O prefixo acumulado precisa ser reescrito em cache ao preço de 1,25×9.
+Na API da Anthropic:
 
-O resultado mais revelador dessa simulação é que o fator multiplicador do retrabalho permanece quase invariante entre faixas de preço (2,95×–3,01× com cache quente; 3,99×–4,01× com uma quebra de cache), mas o desperdício absoluto em dólares escala diretamente com a categoria do modelo. Em um modelo de topo como o Fable 5.2, uma única tarefa mal especificada com perda de cache desperdiça cerca de US$ 1,30 evitáveis — valor superior ao custo de dezenas de chamadas de pré-estruturação em um modelo intermediário.
+| Operação | Preço em relação à entrada |
+|---|---|
+| Escrita, validade de 5 minutos | 1,25 vez |
+| Escrita, validade de 1 hora | 2 vezes |
+| Leitura | de 0,025 a 0,1 vez, conforme o modelo |
 
-### 4.3 Engenharia de Prompt Caching: A Maior Alavanca de Redução de Entrada
+- **O cache de 5 minutos se paga após uma leitura; o de 1 hora, após duas.** Chamadas com intervalo maior que 5 minutos pedem a validade de 1 hora.
+- **O cache é por prefixo.** Qualquer mudança no início invalida tudo o que vem depois. Conteúdo estável no topo, com serialização sempre igual; data, hora, estado e mensagem do usuário no fim.
+- **O que costuma quebrar o cache:** trocar de modelo, mudar o conjunto de ferramentas, editar turnos antigos, inserir conteúdo variável no início.
+- **Pausa longa custa caro:** se o diagnóstico humano de um erro passa da validade, o turno seguinte reescreve a conversa inteira no cache.
+- **Há tamanho mínimo de prefixo e limite de pontos de cache;** variam por modelo.
 
-O Prompt Caching da Anthropic reutiliza o pré-processamento de prefixos repetidos, aplicando 90% a 97,5% de desconto sobre tokens em cache (multiplicador padrão de 0,1×; 0,05× no Opus 5.5 e Sonnet 5.5; 0,025× no Fable 5.2 e 5.1) e reduzindo a latência em até 85% em prompts extensos, segundo dados da própria Anthropic. Contudo, o cache é um hash cumulativo de prefixo que segue estritamente a ordem tools → system → messages: modificar um único caractere no topo do system prompt (por exemplo, inserir a data ou hora atual na linha 1) ou reordenar chaves JSON de ferramentas invalida 100% do cache abaixo. Mantenha todo conteúdo estático no topo com serialização determinística e empurre variáveis dinâmicas, datas e mensagens do usuário para o final.
+## 5. Higiene de sessão
 
-Na escolha do TTL, a escrita de 5 minutos custa 1,25× a entrada base (com renovação gratuita a cada leitura), enquanto a escrita de 1 hora custa 2,0×. Para prompts acionados com intervalos maiores que 5 minutos, o TTL de 1 hora já vence financeiramente a partir da segunda chamada dentro de uma hora: custa 2,05× a 2,10× (2,0× escrita + 0,05× ou 0,10× leitura) contra 2,50× de duas escritas separadas de 5 minutos. Observe ainda o tamanho mínimo cacheável (512 tokens para Opus 5.5, Sonnet 5.5, Haiku 5.5 e Fable 5/5.1; 1.024 para Sonnet 4.5/4.6/5 e Opus 4.8; 4.096 para Haiku/Opus 4.5), o limite de 4 breakpoints explícitos e a janela de busca retrospectiva (lookback) de 20 blocos. No Claude Code, vale saber exatamente o que preserva ou quebra o cache durante a sessão: alterar /effort no meio da conversa nos modelos atuais (Opus 5.5, Sonnet 5.5, Haiku 5.5 e Fable 5.1+), usar /advisor ou conectar servidores MCP com tool search ativo preserva o cache; já trocar de modelo (/model), alternar /fast no meio de uma conversa longa, mudar tool_choice ou editar turnos antigos invalida o cache.
+A qualidade cai bem antes de a janela encher, e a compactação automática costuma agir tarde.
 
-### 4.4 Calibração de effort, Higiene de Sessão e Compressão de Prompts
+| Situação | Ação |
+|---|---|
+| Nova tarefa sem relação com a anterior | Limpar a sessão |
+| A última tentativa saiu errada | Voltar ao ponto anterior em vez de corrigir por cima |
+| Tarefa longa chegando à metade da janela | Compactar com foco declarado, ou gravar o estado em arquivo e abrir sessão nova |
 
-Nos modelos adaptativos de 2026, o parâmetro effort (low, medium, high, xhigh, max) é o controle calibrado primário de profundidade e gasto — muito mais confiável do que pedir em prosa ao modelo para "pensar menos" (instrução que inclusive é ignorada pelo Sonnet 5.5, Haiku 5.5 e Fable 5.2 a partir de medium). Sempre que precisar reduzir custo ou latência, baixe primeiro o nível de effort em vez de desativar o pensamento por completo; manter o pensamento ativo em low entrega desempenho superior e evita artefatos como chamadas de ferramenta vazadas em texto puro ou vazamento de tags XML. Reserve xhigh e max apenas quando avaliações mensuráveis comprovarem ganho real.
+Os comandos variam por agente; no Claude Code são `/clear`, `/rewind` e `/compact <foco>`.
 
-Paralelamente, a higiene de sessão impede que conversas longas entrem na zona de degradação (dumb zone). Praticantes experientes do Claude Code recomendam intervir antes que a janela ultrapasse 30% a 40%, porque o auto-compact padrão só dispara perto de 97% — quando o Context Rot já comprometeu a qualidade do próprio resumo. Encare o fim de cada turno como uma bifurcação deliberada:
+## 6. Compressão de prompts
 
-| Situação da Sessão | Comando / Ação | Efeito no Contexto e no Cache |
-|---|---|---|
-| Mudança para tarefa sem relação | /clear | Zera o histórico com custo zero; evita arrastar ruído irrelevante. |
-| Última tentativa do modelo saiu errada | /rewind (duplo Esc) | Volta ao estado anterior ao erro, preservando o prefixo em cache sem poluir a janela com correções. |
-| Mesma tarefa longa chegando a ~40%–60% | /compact <foco explícito>10 | Gera um resumo direcionado enquanto o cache está quente (recarregando CLAUDE.md, plano e até 5 arquivos recentes). |
-| Evitar esquecer compactação em bugs longos | /autocompact 600k (ou teto menor) | Antecipa a compactação automática para operar fora da zona de degradação. |
+- **Manual, em instruções de sistema e arquivos do repositório:** trocar prosa redundante por listas curtas, usar o termo técnico exato em vez de explicá-lo e trocar trecho copiado por ponteiro de arquivo e linha. Costuma cortar de 20% a 40% sem perda.
+- **Automática, em pipelines de RAG:** existem compressores extrativos que removem tokens de pouco valor antes da inferência. Só adote com medição no seu caso.
+- **Limite:** não comprima o que define o critério de pronto, o escopo e as restrições.
 
-Por fim, aplique compressão de prompts em duas frentes. Na compressão manual de prompts de sistema e CLAUDE.md, substituir prosa redundante por listas concisas, usar âncoras semânticas (termos técnicos precisos como "Terraform Module" que ativam convenções já aprendidas pelo modelo sem precisar explicá-las) e trocar trechos copiados por ponteiros arquivo:linha elimina rotineiramente 20% a 40% dos tokens sem perda de qualidade. Em pipelines automatizados de RAG e contextos dinâmicos massivos, técnicas de compressão extrativa como LLMLingua (Microsoft Research) removem tokens de baixa entropia antes da inferência — atingindo até 20× de compressão com perda inferior a 2% (1,5% no GSM8K). Sua variante LongLLMLingua elevou a acurácia em +17,1% a +21,4% em tarefas longas de RAG com compressão de 4× justamente ao eliminar ruído (e reduziu custos em 94% no benchmark LooGLE), enquanto o LLMLingua-2 acelera a compressão em 3× a 6× com classificação bidirecional.
+## 7. Cuidados por família de modelo
+
+Mudam a cada versão; trate como hipóteses a testar.
+
+- **Claude recentes:** não aceitam prefill de assistente nem parâmetros de amostragem (temperature, top_p, top_k); o raciocínio é adaptativo e se controla pelo esforço. Seguem instruções ao pé da letra: regra herdada de modelo antigo ("verifique de novo", "pense com cuidado") vira custo. Em JSON com análise, peça a justificativa antes do resultado.
+- **OpenAI recentes:** menos receita passo a passo; defina o critério de conclusão para evitar pausas pedindo aprovação; limite a verbosidade.
+- **Gemini recentes:** o limite de tokens de saída inclui o raciocínio; para economizar, baixe o nível de raciocínio em vez de apertar o limite de saída.
+- **Ao trocar de modelo,** rode os mesmos casos de teste antes e depois, e remova o que o modelo novo dispensa.

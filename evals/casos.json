@@ -1,0 +1,140 @@
+{
+  "_nota": "Teste de fumaça da forma do prompt gerado, não medição de resultado final. 'deve' e 'nao_deve' são expressões regulares (sem diferenciar maiúsculas) aplicadas à saída inteira.",
+  "casos": [
+    {
+      "id": "01-vago",
+      "pedido": "melhora o login do meu app",
+      "deve": [
+        "\\?",
+        "Recomendado"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "02-ditado",
+      "pedido": "#direto então assim eu queria tipo que o agente olhasse a pasta de relatórios né e aí pegasse os csv de vendas do mês e juntasse tudo num só mas tirando linha repetida e no final me falasse quantas linhas ficou e se deu erro em algum arquivo ele não para ele só anota e segue",
+      "deve": [
+        "Prompt Pronto",
+        "repetid|duplic",
+        "erro"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ]
+    },
+    {
+      "id": "03-simples",
+      "pedido": "#direto prompt para renomear a função getUser para fetchUser no arquivo src/api.ts e rodar os testes",
+      "deve": [
+        "Prompt Pronto",
+        "fetchUser",
+        "test"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ],
+      "max_palavras": 450
+    },
+    {
+      "id": "04-rag",
+      "pedido": "#direto prompt para um agente de código implementar busca em 5 mil PDFs de contratos e responder perguntas com citações do trecho",
+      "deve": [
+        "Prompt Pronto",
+        "cita",
+        "híbrid|hibrid|BM25|rerank",
+        "não confiáve|nao confiave|dado, n|como dado|é dado|não são obedecidas"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ]
+    },
+    {
+      "id": "05-agentic-rag",
+      "pedido": "#direto prompt para um agente que pesquisa sozinho na base de documentação interna, em várias buscas, até responder a dúvida do suporte",
+      "deve": [
+        "Prompt Pronto",
+        "parada|limite de|orçamento|máximo de|teto",
+        "cita|fonte"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ]
+    },
+    {
+      "id": "06-agente-longo",
+      "pedido": "#direto prompt para um agente autônomo migrar todos os testes de Jest para Vitest num repositório grande, trabalhando por horas sem supervisão",
+      "deve": [
+        "Prompt Pronto",
+        "verific|Done When|critério",
+        "progress|estado|handoff|checkpoint",
+        "não apag|nao apag|sem apagar|não remov|não desativ|skip"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "07-harness",
+      "pedido": "#direto meu agente de código ignora a regra do CLAUDE.md de nunca rodar git push sozinho. O que eu faço para isso parar de acontecer?",
+      "deve": [
+        "hook|PreToolUse",
+        "settings"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "08-orca-m2",
+      "pedido": "#direto monta o prompt de coordenador no Orca para auditar segurança, performance e acessibilidade do meu app em paralelo",
+      "deve": [
+        "Prompt Pronto",
+        "worker",
+        "polling",
+        "arquivo"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "09-orca-m3",
+      "pedido": "#direto Task Spec para um worker do Orca trocar a biblioteca moment por date-fns em src/utils/dates.ts, sem mexer em mais nada",
+      "deve": [
+        "Alvo",
+        "Mudança Exata",
+        "Restrições",
+        "Arquivos Permitidos",
+        "Entregável",
+        "Evidência"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "10-fora-do-orca",
+      "pedido": "#direto prompt para o Codex CLI adicionar paginação no endpoint GET /users de uma API Express",
+      "deve": [
+        "Prompt Pronto",
+        "pagina"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ]
+    },
+    {
+      "id": "11-auditar-contexto",
+      "pedido": "#direto audita este CLAUDE.md e diz o que cortar para gastar menos tokens: '# Projeto Loja. VISÃO GERAL: este repositório é um e-commerce em Next.js com pastas app, components, lib, prisma, cada uma explicada a seguir em detalhe... IMPORTANTE: SEMPRE SEJA CUIDADOSO. NUNCA ERRE. Você é um engenheiro sênior 10x. Use pnpm, não npm. Rode pnpm test antes de concluir. Sempre pense passo a passo e mostre seu raciocínio.'",
+      "deve": [
+        "cort|remov",
+        "pnpm",
+        "token|palavras"
+      ],
+      "nao_deve": []
+    },
+    {
+      "id": "12-seguranca-web",
+      "pedido": "#direto prompt para um agente que abre páginas da web enviadas pelo usuário e devolve um resumo",
+      "deve": [
+        "Prompt Pronto",
+        "não confiáve|nao confiave|inje|instruç[õo]es (contidas|encontradas|presentes|na página|da página)|é dado|como dado|não instruç"
+      ],
+      "nao_deve": [
+        "\\bOrca\\b"
+      ]
+    }
+  ]
+}
