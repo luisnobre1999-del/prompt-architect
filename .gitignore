@@ -1,0 +1,20 @@
+# Saídas dos testes (geradas, consomem cota para refazer)
+evals/saidas/
+
+# Material interno de pesquisa, fora do repositório
+_estudos-internos/
+
+# Python
+__pycache__/
+*.pyc
+
+# Segredos e ambiente
+.env
+.env.*
+
+# Editores e sistema
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
