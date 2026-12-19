@@ -5,6 +5,8 @@
 ![Claude Code](https://img.shields.io/badge/testada%20no-Claude%20Code-orange)
 ![Orca](https://img.shields.io/badge/testada%20no-Orca-blue)
 
+![Quadrinho: sem a skill, o robô reescreve 47 arquivos com o projeto pegando fogo; com a skill, muda 1 linha, os testes passam e ele vai tomar um café](docs/capa.svg)
+
 **Você fala igual doido. O agente entende igual gente.**
 
 Skill (padrão aberto `SKILL.md`) que transforma ideias brutas, ditados de voz e rascunhos em prompts e especificações de tarefa **enxutos e verificáveis** para agentes de código. O objetivo é gastar menos tokens, acertar de primeira e evitar risco de segurança. Também monta prompts de coordenador e Task Specs de worker para o [Orca](https://github.com/stablyai/orca) e audita arquivos de instruções (`CLAUDE.md`, `AGENTS.md`, skills, system prompts).
