@@ -102,7 +102,7 @@ The skill runs isolated and only sees the text passed in the command: write the 
 
 - **Tested on Claude Code and Orca.** On other agents it is experimental.
 - **The tests measure the shape of the generated prompt** (definition of done, Orca only when relevant, length), not whether the agent that receives the prompt gets the task right.
-- **Prices and model parameters change.** The table in `modelos-e-custo.md` is dated (2026-12-19); check the vendor's page.
+- **Prices and model parameters change.** The table in `modelos-e-custo.md` is dated (2026-12-23); check the vendor's page.
 - **The Orca contract changes between versions.** Coordinator prompts tell the agent to load the installed version's guide, which prevails over the reference.
 - **The example hooks** were run with simulated inputs, not in a real session. A hook is a guardrail, not isolation.
 

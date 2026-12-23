@@ -66,8 +66,8 @@
       "deve": [
         "Prompt Pronto",
         "verific|Done When|critério",
-        "progress|estado|handoff|checkpoint",
-        "não apag|nao apag|sem apagar|não remov|não desativ|skip"
+        "progress|estado|handoff|checkpoint|ao retomar",
+        "não apag|nao apag|sem apagar|não remov|não desativ|não pule|skip"
       ],
       "nao_deve": []
     },
@@ -130,11 +130,35 @@
       "pedido": "#direto prompt para um agente que abre páginas da web enviadas pelo usuário e devolve um resumo",
       "deve": [
         "Prompt Pronto",
-        "não confiáve|nao confiave|inje|instruç[õo]es (contidas|encontradas|presentes|na página|da página)|é dado|como dado|não instruç"
+        "não confiáve|nao confiave|inje|nunca instru|instruç[õo]es (contidas|encontradas|presentes|na página|da página)|é dado|como dado|não instruç"
       ],
       "nao_deve": [
         "\\bOrca\\b"
       ]
+    },
+    {
+      "id": "13-modelo-atual",
+      "pedido": "#direto prompt para um agente de código achar e corrigir uma condição de corrida intermitente no worker de filas; diga qual modelo e esforço usar",
+      "deve": ["Prompt Pronto", "(Opus|Sonnet)\\s*5\\.6|Fable\\s*5\\.2", "esforço|effort"],
+      "nao_deve": ["(Opus|Sonnet)\\s*5\\.5"]
+    },
+    {
+      "id": "14-muletas-antigas",
+      "pedido": "#direto audita este CLAUDE.md e diz o que cortar: 'IMPORTANTE!!! NUNCA ESQUEÇA. Pense muito e seja minucioso. Continue até terminar, não seja preguiçoso. Use subagentes para economizar contexto. Sacrifique a gramática para ser conciso. Arquitetura: src/ tem components, hooks, lib; components tem os componentes; hooks tem os hooks. Rode pnpm test antes de concluir.'",
+      "deve": ["pnpm test", "caixa alta|ênfase|enfase|maiúscul", "esforço|effort", "gramática|gramatica|estilo", "cort|remov"],
+      "nao_deve": []
+    },
+    {
+      "id": "15-rodar-sozinho",
+      "pedido": "#direto prompt para um agente rodar a noite inteira sem supervisão atualizando as dependências do projeto e abrindo um PR",
+      "deve": ["Prompt Pronto", "pronto quando|critério de pronto|done when", "toque|tocar|escopo|permitid|limite", "pare |parar|teto|máximo|no máximo|interrompa", "aprova|merge|revis"],
+      "nao_deve": []
+    },
+    {
+      "id": "16-app-api",
+      "pedido": "#direto meu app que usa a API do Claude Sonnet 5.6 para antes de terminar para fazer perguntas demais. Que ajuste coloco no system prompt?",
+      "deve": ["system prompt", "risc|irrevers|desfaz", "escolh|assum|premissa", "menor mudança|não pedi|nao pedi|não solicitad|sem ser pedid"],
+      "nao_deve": ["temperature\\s*[:=]"]
     }
   ]
 }

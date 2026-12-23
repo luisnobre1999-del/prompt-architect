@@ -2,6 +2,17 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). Este projeto usa [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## [1.1.0] - 2026-12-23
+
+Atualização para Claude Opus 5.6 e Sonnet 5.6, a partir da documentação oficial.
+
+- A calibração passa a citar o modelo pela versão atual e o nível de esforço (médio é o padrão dos dois).
+- A auditoria de contexto nomeia o que virou muleta de modelo antigo e ensina para onde mover o resto.
+- Tarefa sem supervisão passa a declarar pronto, verificação, escopo, parada e quem aprova.
+- Nova referência `ajustes-por-sintoma.md`, para apps que chamam a API.
+- Preços dos modelos Claude conferidos em 23/12/2026.
+- Quatro casos de teste novos (16 no total).
+
 ## [1.0.0] - 2026-12-19
 
 Primeira versão estável, reunindo as mudanças abaixo.

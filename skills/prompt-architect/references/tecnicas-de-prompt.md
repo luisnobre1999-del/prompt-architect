@@ -1,6 +1,6 @@
 # Técnicas de prompt: o que usar, o que evitar e por quê
 
-> Revisado em 19/12/2026. Os números vêm de estudos de 2022 a 2026, vários com modelos já substituídos: use como direção e teste no seu caso.
+> Revisado em 23/12/2026. Os números vêm de estudos de 2022 a 2026, vários com modelos já substituídos: use como direção e teste no seu caso.
 
 ## Conteúdo
 
@@ -44,7 +44,7 @@ Teste rápido: um colega competente e recém-chegado entenderia o pedido sem per
 | Técnica | Usar | Evitar |
 |---|---|---|
 | Instrução direta estruturada, sem exemplos | Padrão inicial em modelos atuais | Formato muito atípico ou voz editorial específica |
-| Exemplos | Alinhar formato, tom e casos de borda | Quando o exemplo contradiz a regra escrita |
+| Exemplos | Alinhar formato, tom e casos de borda | Quando o exemplo contradiz a regra escrita; em ferramenta ou tarefa aberta, onde prende o modelo ao que foi mostrado (prefira parâmetros expressivos e critério) |
 | Decomposição em etapas com validação | Migração, relatório extenso, várias dependências | Tarefa que cabe em um turno |
 | Esforço de raciocínio maior | Arquitetura, depuração difícil, planejamento | Tarefa mecânica; pedir o raciocínio transcrito |
 | Várias execuções e votação | Auditoria crítica, alto risco | Uso interativo sensível a custo |

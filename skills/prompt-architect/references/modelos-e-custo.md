@@ -1,6 +1,6 @@
 # Modelos, preços e economia de tokens
 
-> Preços conferidos nas páginas oficiais dos fornecedores em 19/12/2026, em dólares por milhão de tokens, tarifa padrão. Mudam com frequência e têm variações (contexto longo, lote, modo rápido, região): confirme na página do fornecedor antes de decidir.
+> Preços conferidos nas páginas oficiais em 23/12/2026 (Claude) e 19/12/2026 (OpenAI e Google), em dólares por milhão de tokens, tarifa padrão. Mudam com frequência e têm variações (contexto longo, lote, modo rápido, região): confirme na página do fornecedor antes de decidir.
 
 ## Conteúdo
 
@@ -17,8 +17,8 @@
 | Modelo | Entrada | Saída | Leitura de cache |
 |---|---|---|---|
 | Claude Fable 5.2 | 8,00 | 40,00 | 0,20 |
-| Claude Opus 5.5 | 4,00 | 20,00 | 0,20 |
-| Claude Sonnet 5.5 | 2,00 | 10,00 | 0,10 |
+| Claude Opus 5.6 | 4,00 | 20,00 | 0,20 |
+| Claude Sonnet 5.6 | 2,00 | 10,00 | 0,10 |
 | Claude Haiku 5.5, prompt até 100 mil tokens | 0,10 | 0,50 | 0,01 |
 | Claude Haiku 5.5, prompt acima de 100 mil tokens | 0,50 | 2,50 | 0,05 |
 | OpenAI GPT-6.2 Astra | 8,00 | 40,00 | 0,40 |
@@ -29,6 +29,7 @@
 
 Observações que mudam a conta:
 
+- **Opus 5.5 e Sonnet 5.5** seguem disponíveis pelo mesmo preço. Fique neles só por motivo concreto: Opus 5.6 exige retenção de dados de 30 dias, o que impede o uso com retenção zero não autorizada.
 - **Saída custa 5 vezes a entrada** em todos os modelos da tabela, e o raciocínio é cobrado como saída.
 - **Claude:** lote assíncrono tem 50% de desconto; a janela de 1 milhão de tokens tem preço padrão, exceto no Haiku 5.5, que cobra mais acima de 100 mil tokens de prompt.
 - **OpenAI:** acima de 272 mil tokens de entrada vale uma tarifa de contexto longo, mais cara.
@@ -40,7 +41,8 @@ Observações que mudam a conta:
 - **Tarefa mecânica e delimitada** (renomear, converter formato, classificar): modelo pequeno.
 - **Implementação com especificação clara:** modelo intermediário.
 - **Arquitetura, depuração difícil, plano de risco, síntese de várias frentes:** modelo de topo, e só para essa parte.
-- **Esforço antes de modelo:** para reduzir custo ou latência, baixe primeiro o nível de esforço. Pedir em texto para "pensar menos" não é controle confiável.
+- **Esforço antes de modelo:** para reduzir custo ou latência, baixe primeiro o nível de esforço. Texto pedindo para pensar menos vem depois, e testado.
+- **Padrões atuais:** Sonnet 5.6, Opus 5.6 e Haiku 5.5 usam médio quando nada é informado (o Sonnet 5.5 usava alto); no Fable 5.2 comece no alto. O mesmo nível não equivale entre versões: teste de novo, inclusive o baixo.
 - **Esforço máximo** só quando um teste mostrar ganho.
 
 ## 3. A métrica certa: custo por tarefa resolvida
@@ -89,7 +91,7 @@ Os comandos variam por agente; no Claude Code são `/clear`, `/rewind` e `/compa
 
 Mudam a cada versão; trate como hipóteses a testar.
 
-- **Claude recentes:** não aceitam prefill de assistente nem parâmetros de amostragem (temperature, top_p, top_k); o raciocínio é adaptativo e se controla pelo esforço. Seguem instruções ao pé da letra: regra herdada de modelo antigo ("verifique de novo", "pense com cuidado") vira custo. Em JSON com análise, peça a justificativa antes do resultado.
+- **Claude recentes:** não aceitam prefill de assistente nem parâmetros de amostragem (temperature, top_p, top_k); o raciocínio é adaptativo, se controla pelo esforço e, em Opus 5.6 e Sonnet 5.6, não pode ser desligado. Uso forçado de ferramenta é recusado. Seguem instruções ao pé da letra: regra herdada de modelo antigo ("verifique de novo", "pense com cuidado") vira custo. Em JSON com análise, peça a justificativa antes do resultado.
 - **OpenAI recentes:** menos receita passo a passo; defina o critério de conclusão para evitar pausas pedindo aprovação; limite a verbosidade.
 - **Gemini recentes:** o limite de tokens de saída inclui o raciocínio; para economizar, baixe o nível de raciocínio em vez de apertar o limite de saída.
 - **Ao trocar de modelo,** rode os mesmos casos de teste antes e depois, e remova o que o modelo novo dispensa.
