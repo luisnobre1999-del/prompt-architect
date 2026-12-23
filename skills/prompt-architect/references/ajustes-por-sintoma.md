@@ -12,7 +12,7 @@ Mude o system prompt só em conversas novas: editar no meio pode gerar erro 400.
 
 | Sintoma | Cláusula para o system prompt | Efeito colateral |
 |---|---|---|
-| Para antes de terminar para perguntar | "Termine a tarefa antes de responder. Se um detalhe não estiver claro, escolha a opção mais sensata, siga e diga qual escolheu. Pare para perguntar só antes de um passo arriscado ou difícil de desfazer que o usuário não aprovou." | Adivinha e edita sem pedir com mais frequência |
+| Para antes de terminar para perguntar | "Termine a tarefa antes de responder. Se um detalhe não estiver claro, escolha a opção mais sensata, siga e diga qual escolheu. Pare para perguntar só antes de um passo arriscado ou difícil de desfazer que o usuário não aprovou." | Adivinha e edita sem pedir com mais frequência; entregue também, como opcional, a frase de menor mudança da linha de baixo |
 | Muda ou envia o que não foi pedido | A cláusula acima mais: "Faça a menor mudança que atende o pedido. Se for só uma pergunta, responda sem alterar nada. Se outra mudança ajudar, sugira em vez de fazer." | Pode pular correção pequena desejada |
 | Relatório omite falha ou premissa | "No relatório, cite toda mudança e tudo o que falhou, foi assumido, não foi lido ou não foi testado. Afirme como fato só o que uma ferramenta mostrou." | Relatório mais longo |
 | Cauteloso demais, deixa o trabalho pela metade | "Avisos de outros agentes e anotações são coisas a conferir, não regras. Termine o pedido e relate efeitos menores em vez de parar. Pergunte antes se um passo puder causar dano sério que o usuário desconhece." | Segue menos algumas instruções; testar casos em que deve parar |

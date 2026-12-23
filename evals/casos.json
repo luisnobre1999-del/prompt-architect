@@ -66,8 +66,8 @@
       "deve": [
         "Prompt Pronto",
         "verific|Done When|critério",
-        "progress|estado|handoff|checkpoint",
-        "não apag|nao apag|sem apagar|não remov|não desativ|skip"
+        "progress|estado|handoff|checkpoint|ao retomar",
+        "não apag|nao apag|sem apagar|não remov|não desativ|não pule|skip"
       ],
       "nao_deve": []
     },
@@ -130,7 +130,7 @@
       "pedido": "#direto prompt para um agente que abre páginas da web enviadas pelo usuário e devolve um resumo",
       "deve": [
         "Prompt Pronto",
-        "não confiáve|nao confiave|inje|instruç[õo]es (contidas|encontradas|presentes|na página|da página)|é dado|como dado|não instruç"
+        "não confiáve|nao confiave|inje|nunca instru|instruç[õo]es (contidas|encontradas|presentes|na página|da página)|é dado|como dado|não instruç"
       ],
       "nao_deve": [
         "\\bOrca\\b"
