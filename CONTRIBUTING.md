@@ -22,7 +22,7 @@ Rode os casos de teste antes e depois, contra a versão do repositório (sem toc
 python evals/rodar.py minha-rodada --skill skills/prompt-architect --comando prompt-architect-teste
 ```
 
-**Os testes chamam o CLI `claude` e consomem a cota da sua conta** (12 casos × 3 execuções por padrão). Use `--execucoes 1` ou `--so 03-simples,09-orca-m3` para uma rodada barata. As saídas ficam em `evals/saidas/`, que não vai para o Git.
+**Os testes chamam o CLI `claude` e consomem a cota da sua conta** (16 casos × 3 execuções por padrão). Use `--execucoes 1` ou `--so 03-simples,09-orca-m3` para uma rodada barata. As saídas ficam em `evals/saidas/`, que não vai para o Git.
 
 Os testes são de fumaça: conferem a forma do prompt gerado, não se o agente que o recebe acerta a tarefa. Descreva no PR o que você leu nas respostas, não só o placar.
 

@@ -131,9 +131,10 @@ skills/prompt-architect/
     tecnicas-de-prompt.md         técnicas, exemplos, formato, entrada ditada
     sistemas-agentes-seguranca.md verificação, saída estruturada, ferramentas, segurança
     modelos-e-custo.md            preços, cache, esforço, higiene de sessão
+    ajustes-por-sintoma.md        cláusulas para apps que chamam a API do Claude
 agents/prompt-architect.md      subagente dedicado, somente leitura
 hooks/prompt-lint.py            hook opcional de mensagem
-evals/                          12 casos de teste e o executor
+evals/                          16 casos de teste e o executor
 scripts/validar.py              validação estática usada pela CI
 ```
 
@@ -143,7 +144,7 @@ Propaganda boa mostra o que funciona; README bom também mostra o que não:
 
 - **Testada no Claude Code e no Orca.** Em outros agentes o uso é experimental, e os caminhos de instalação acima não foram reverificados.
 - **Os testes medem a forma do prompt gerado** (critério de pronto, Orca só quando cabe, tamanho), não se o agente que recebe o prompt acerta a tarefa.
-- **Preços e parâmetros de modelo mudam.** A tabela de `modelos-e-custo.md` é datada (19/12/2026); confirme na página do fornecedor.
+- **Preços e parâmetros de modelo mudam.** A tabela de `modelos-e-custo.md` é datada (23/12/2026); confirme na página do fornecedor.
 - **O contrato do Orca muda por versão.** Os prompts de coordenador mandam carregar o guia da versão instalada, que prevalece sobre a referência.
 - **Os hooks de exemplo** foram executados com entradas simuladas, não dentro de uma sessão real. Hook é guarda-corpo, não isolamento.
 

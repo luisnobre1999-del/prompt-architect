@@ -1,6 +1,6 @@
 # Agentes: delegação, tarefas longas, memória e avaliação
 
-> Revisado em 19/12/2026. Os números são direção, não constante; vários vêm de relatos únicos. Decida pelo teste no seu caso.
+> Revisado em 23/12/2026. Os números são direção, não constante; vários vêm de relatos únicos. Decida pelo teste no seu caso.
 
 ## Conteúdo
 
@@ -32,6 +32,8 @@ Subagentes multiplicam custo: cada um recarrega instruções e ferramentas e ree
 - **Isolamento de contexto:** explorar muito material e devolver só o essencial.
 - **Revisão com contexto limpo:** quem revisa não viu o raciocínio de quem escreveu. Revisor com uma lista curta e específica encontra mais do que revisão genérica.
 
+Passar a mesma tarefa a um subagente não melhora a resposta, só gasta mais. Ao pedir revisão, diga para apontar o que afeta o resultado e ignorar estilo: revisor solicitado a achar problemas sempre acha algum.
+
 Não delegue trabalho acoplado, em que um agente depende a todo momento do que o outro decide.
 
 Cláusulas para o prompt de quem delega:
@@ -58,7 +60,7 @@ Para trabalho de horas sem supervisão, o prompt cobre estes onze pontos, nesta 
 8. **Ações que exigem confirmação:** push, deploy, apagar, credenciais, gasto.
 9. **Orçamento:** tempo, número de tentativas por problema ou custo.
 10. **Integridade da verificação:** não alterar, pular nem apagar testes para passar; não mudar o critério.
-11. **Relatório final:** o que foi feito, o que ficou de fora e a evidência.
+11. **Relatório final e quem aprova:** o que foi feito, o que ficou de fora e a evidência; uma pessoa aprova o merge, o deploy ou o que não se desfaz.
 
 ## 4. Comportamentos de risco e a cláusula que os trata
 

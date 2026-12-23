@@ -1,6 +1,6 @@
 # Harness: o ambiente em volta do modelo
 
-> Revisado em 19/12/2026. Os números são direção, não constante. Formatos de hook e opções de ferramenta mudam por versão: confirme na documentação do agente em uso antes de entregar um trecho de configuração.
+> Revisado em 23/12/2026. Os números são direção, não constante. Formatos de hook e opções de ferramenta mudam por versão: confirme na documentação do agente em uso antes de entregar um trecho de configuração.
 
 ## Conteúdo
 
@@ -36,6 +36,7 @@ Quando o usuário relata que o agente "ignora a regra", "esquece no meio" ou "ga
 - **Pequeno e estável.** Instruções, definições de ferramentas e servidores conectados são pagos em toda requisição, antes de o usuário digitar. Conteúdo que muda (data, estado) no início quebra o cache.
 - **Arquivo de instruções do repositório curto e acionável:** comandos exatos de build, teste e lint; ferramentas e convenções fora do padrão; regras verificáveis; ponteiros para documentos lidos sob demanda. Visão geral do repositório e texto gerado automaticamente aumentam o custo sem melhorar o acerto.
 - **Cada linha rastreável a uma falha real.** Ao adicionar uma regra, considere qual sai.
+- **No Claude Code:** manter o CLAUDE.md abaixo de 200 linhas; regra de uma parte do código em `.claude/rules/` com `paths`; `/doctor prompt-audit` aponta instrução escrita para modelo antigo, arquivo que não existe e contradição.
 - **Medir:** use o comando de inspeção de contexto do agente para ver quanto pesam instruções, ferramentas e memória.
 
 ## 4. Regras: texto ou mecanismo
@@ -47,7 +48,7 @@ Texto orienta; mecanismo garante. Use mecanismo para o que não pode falhar:
 - **Envio de mensagem:** reinjetar um bloco curto e sempre idêntico de regras críticas, só depois que a sessão passa de certo tamanho.
 - **Lint e teste com mensagem de erro instrutiva:** o erro diz como corrigir.
 
-Modelos prontos e testados para o Claude Code: hooks-de-enforcement.md.
+Para bloquear leitura de segredo ou comando, regra `deny` de permissão vale em todos os modos. Modelos de hook prontos para o Claude Code: hooks-de-enforcement.md.
 
 Limites que o prompt deve declarar: hook é guarda-corpo, não isolamento. O agente pode gravar um script e executá-lo, ou usar um caminho que o hook não intercepta. Isolamento de verdade vem de sandbox, de rede de saída restrita e de credenciais fora do alcance do agente. Aprovação por clique também é camada fraca: quem aprova quase tudo deixa de ler.
 

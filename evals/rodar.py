@@ -41,6 +41,9 @@ def executar(comando, caso, n, pasta, modelo, origem=None):
             timeout=600, cwd=vazio, shell=False,
         )
     saida = (r.stdout or "").strip() or f"[SEM SAÍDA] código {r.returncode}: {(r.stderr or '')[:300]}"
+    # falha da CLI (limite de uso, rede) não é resultado: não grava, para a próxima rodada repetir
+    if r.returncode != 0 or re.match(r"You've hit your .* limit", saida):
+        raise RuntimeError(saida[:200])
     destino.write_text(saida, encoding="utf-8")
     return saida
 
@@ -85,7 +88,7 @@ def main():
             try:
                 saida = f.result()
             except Exception as e:  # tempo esgotado ou CLI ausente
-                saida = f"[ERRO] {type(e).__name__}"
+                saida = f"[ERRO] {type(e).__name__}: {e}"
             falhas = conferir(c, saida)
             r = resultado[c["id"]]
             r["total"] += 1
